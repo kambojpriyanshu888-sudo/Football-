@@ -1,9 +1,6 @@
 name: Import deployed ScoreWizard frontend
 
 on:
-  push:
-    paths:
-      - ".github/IMPORT_DEPLOYED_SITE"
   workflow_dispatch:
     inputs:
       site_url:
