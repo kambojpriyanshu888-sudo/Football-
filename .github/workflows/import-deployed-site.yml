@@ -1,0 +1,54 @@
+name: Import deployed ScoreWizard frontend
+
+on:
+  push:
+    paths:
+      - ".github/IMPORT_DEPLOYED_SITE"
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: "Deployed ScoreWizard website URL"
+        required: false
+        default: "https://scorewizard-kambojpriyanshu888-2078.vercel.app"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download deployed frontend and public assets
+        env:
+          INPUT_SITE_URL: ${{ inputs.site_url }}
+        run: |
+          set -euo pipefail
+          SITE_URL="${INPUT_SITE_URL:-https://scorewizard-kambojpriyanshu888-2078.vercel.app}"
+          SITE_URL="${SITE_URL%/}"
+          curl --fail --location --silent --show-error "$SITE_URL/" -o index.html
+          test -s index.html
+          for asset in home-background.webp scorewizard-background.webp witch-hat-brown.webp manifest.webmanifest sw.js; do
+            if curl --fail --location --silent --show-error "$SITE_URL/$asset" -o "$asset"; then
+              echo "Imported $asset"
+            else
+              rm -f "$asset"
+              echo "Optional asset not found: $asset"
+            fi
+          done
+          echo "Homepage size: $(wc -c < index.html) bytes"
+
+      - name: Commit imported frontend
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html home-background.webp scorewizard-background.webp witch-hat-brown.webp manifest.webmanifest sw.js || true
+          if git diff --cached --quiet; then
+            echo "No frontend changes to commit."
+          else
+            git commit -m "chore: import deployed ScoreWizard frontend and assets"
+            git push
+          fi
