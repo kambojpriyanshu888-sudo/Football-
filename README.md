@@ -34,13 +34,9 @@ Football-/
 ├── witch-hat-brown.webp       # ScoreWizard wizard-hat logo
 ├── manifest.webmanifest       # Web app metadata
 ├── sw.js                      # Service worker
-├── docs/
-│   ├── PROJECT_OVERVIEW.md    # Features and product concepts
-│   ├── ARCHITECTURE.md        # Frontend, APIs and data flow
-│   ├── LOCAL_SETUP.md         # Local development instructions
-│   └── API.md                 # API route documentation
-├── .github/workflows/
-│   └── import-deployed-site.yml
+├── docs/                      # Project, architecture, setup and API guides
+├── .github/workflows/         # Import and validation workflows
+├── CONTRIBUTING.md
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -120,14 +116,7 @@ The workflow commits the fetched frontend and assets to the default branch. Revi
 
 ## Contributing
 
-1. Fork the repository.
-2. Create a branch: `git checkout -b feature/your-change`.
-3. Make a focused change and test it on desktop and mobile.
-4. Check that existing sections still work.
-5. Commit with a clear message: `git commit -m "feat: describe your change"`.
-6. Push your branch and open a pull request.
-
-Include screenshots for visible UI changes and describe any API/provider changes.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch workflow, validation checklist and guidelines for frontend and data-provider changes.
 
 ## Reporting a problem
 
