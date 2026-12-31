@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090b">
+<meta name="description" content="ScoreWizard — live football scores, match centres, breaking news, official highlights and video news.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/witch-hat-brown.webp" type="image/png">
+<link rel="apple-touch-icon" href="/witch-hat-brown.webp">
+<title>ScoreWizard — Football, in full flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080a0d;--surface:#101318;--surface2:#151a20;--surface3:#1c222a;--line:#252c35;--text:#f3f5f7;--muted:#8b95a2;--soft:#b9c1ca;--lime:#c8f36b;--lime2:#e2ffab;--red:#ff5362;--blue:#76b9ff;--radius:17px;--shadow:0 18px 48px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#1a2316 0,transparent 36%),var(--bg);color:var(--text);font:14px/1.5 "DM Sans",system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}img{max-width:100%}
+.topbar{height:72px;position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:30px;padding:0 max(22px,calc((100vw - 1440px)/2));background:#090b0eeF;border-bottom:1px solid #252c35;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:205px;font:700 22px "Space Grotesk";letter-spacing:-.8px}.brand-mark{width:46px;height:46px;display:grid;place-items:center;flex:none;background:transparent;border-radius:0;box-shadow:none}.brand-mark img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 6px #0009)}.brand-word span{color:var(--lime)}
+.topnav{display:flex;align-items:center;gap:4px;flex:1}.topnav button,.side-nav button{background:transparent;border:0;color:#a5adb8;padding:12px 14px;border-radius:11px;font-weight:800;transition:.18s}.topnav button:hover,.topnav button.active{background:#1a2027;color:#fff}.topnav button.active{box-shadow:inset 0 -2px var(--lime)}
+.top-actions{display:flex;align-items:center;gap:9px}.searchbox{position:relative;width:220px}.searchbox svg{position:absolute;left:12px;top:11px;width:17px;color:#929daa}.searchbox input{width:100%;height:40px;background:#151a20;border:1px solid #2a313a;border-radius:12px;color:#fff;padding:0 12px 0 38px;outline:0}.searchbox input:focus{border-color:#8cae4f}.icon-btn{height:40px;min-width:42px;border-radius:12px;background:#161b21;border:1px solid #2a313a;color:#e8edf1;display:grid;place-items:center}.icon-btn svg{width:18px}.icon-btn:hover{border-color:var(--lime);color:var(--lime)}
+.app-layout{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:218px minmax(0,1fr);gap:26px;padding:25px 22px 100px}
+.sidebar{position:sticky;top:96px;height:max-content;align-self:start;padding:8px 0 20px}.side-label{font-size:10px;font-weight:800;letter-spacing:.15em;color:#596472;text-transform:uppercase;padding:15px 13px 7px}.side-nav{display:grid;gap:3px}.side-nav button{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:12px 13px;font-size:13px}.side-nav button svg{width:18px;height:18px;stroke-width:1.8}.side-nav button.active{background:#1b2229;color:var(--lime)}.side-nav button:hover{background:#171d23;color:#fff}.side-note{margin:28px 8px 0;padding:16px;border:1px solid #29313a;border-radius:15px;background:linear-gradient(145deg,#171f16,#12171a)}.side-note b{font:700 13px "Space Grotesk"}.side-note p{font-size:11px;color:var(--muted);margin:6px 0 12px}.side-note button{border:0;border-radius:10px;background:var(--lime);color:#12160d;padding:9px 12px;font-size:11px;font-weight:900}
+main{min-width:0}.page-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:4px 0 20px}.page-title h1{font:700 31px/1.1 "Space Grotesk";letter-spacing:-1.3px;margin:4px 0 0}.page-title p{color:var(--muted);margin:7px 0 0;font-size:12px}.eyebrow{color:var(--lime);font-size:10px;letter-spacing:.16em;font-weight:900;text-transform:uppercase}.section{margin-top:29px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.section-head h2{font:700 20px "Space Grotesk";letter-spacing:-.5px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.link-btn{background:transparent;color:var(--lime);border:0;font-weight:900;font-size:11px;padding:8px}.link-btn:hover{color:#fff}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr);gap:14px}.hero-feature{position:relative;min-height:330px;border-radius:21px;overflow:hidden;background:linear-gradient(120deg,#172118,#171b1b);border:1px solid #2b3530;isolation:isolate}.hero-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.74;z-index:-2}.hero-feature:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#070a0df2 0%,#090c0dc9 47%,#090c0d20 100%),linear-gradient(0deg,#070a0de8 0%,transparent 65%);z-index:-1}.hero-copy{position:absolute;left:27px;right:26px;bottom:26px;max-width:560px}.kicker{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:900}.hero-copy h1{font:700 clamp(26px,3.2vw,42px)/1.05 "Space Grotesk";letter-spacing:-1.2px;margin:10px 0}.hero-copy p{font-size:12px;color:#c5cbd1;max-width:490px;margin:0 0 17px}.primary-btn{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border-radius:11px;border:0;background:var(--lime);color:#11170d;font-size:11px;font-weight:900;transition:.18s}.primary-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #c8f36b30}.hero-stack{display:grid;grid-template-rows:1fr 1fr;gap:13px}.hero-mini{position:relative;min-height:155px;padding:19px;border:1px solid #2c333b;border-radius:18px;overflow:hidden;background:linear-gradient(130deg,#171d25,#11161c)}.hero-mini.video{background:linear-gradient(130deg,#202616,#111714)}.mini-icon{width:34px;height:34px;border-radius:11px;background:#ffffff12;display:grid;place-items:center;color:var(--lime)}.mini-icon svg{width:18px}.hero-mini h3{font:700 17px "Space Grotesk";margin:13px 0 5px}.hero-mini p{font-size:11px;color:#a9b2bd;margin:0}.mini-arrow{position:absolute;right:18px;bottom:17px;color:var(--lime);font-size:19px}
+.strip{display:flex;align-items:center;gap:12px;min-width:0;margin:19px 0;padding:12px 14px;border:1px solid #293139;border-radius:13px;background:#11161b}.live-dot{width:7px;height:7px;background:var(--red);border-radius:50%;box-shadow:0 0 0 5px #ff53621c;flex:none;animation:pulse 1.8s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #ff536200}}.strip strong{font-size:10px;letter-spacing:.12em}.strip span{font-size:11px;color:#a9b2bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.strip .right{margin-left:auto;color:var(--lime);font-weight:900;font-size:10px}
+.match-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.match-card{background:linear-gradient(145deg,#151a20,#101419);border:1px solid #272f38;border-radius:15px;padding:14px;min-width:0;cursor:pointer;transition:.2s}.match-card:hover{transform:translateY(-3px);border-color:#647b42;box-shadow:0 14px 30px #0004}.match-meta{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:9px;color:#8994a0;font-weight:800}.match-status{color:#aab3bd}.match-status.live{color:var(--red)}.match-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:15px 0 13px}.team-mini{text-align:center;min-width:0;font-size:10px;font-weight:800}.team-mini img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 6px}.team-mini b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.match-score{font:700 22px "Space Grotesk";letter-spacing:-.5px;white-space:nowrap}.match-bottom{border-top:1px solid #28303a;padding-top:10px;display:flex;justify-content:space-between;color:#87919d;font-size:9px}.match-bottom b{color:var(--lime)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.news-card,.video-card,.team-card,.comp-card{background:#12171d;border:1px solid #272f38;border-radius:16px;overflow:hidden;transition:.2s}.news-card:hover,.video-card:hover,.team-card:hover,.comp-card:hover{transform:translateY(-3px);border-color:#667d46}.news-image,.video-image{height:155px;position:relative;background:linear-gradient(135deg,#27392a,#151a21);overflow:hidden}.news-image img,.video-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.news-card:hover img,.video-card:hover img{transform:scale(1.04)}.image-placeholder{height:100%;display:grid;place-items:center;color:#a5c469;font-size:40px;background:radial-gradient(circle at 70% 30%,#465b2d,#1c2520 60%,#13181d)}.card-body{padding:13px 14px 15px}.card-tag{font-size:9px;color:var(--lime);font-weight:900;letter-spacing:.12em;text-transform:uppercase}.card-body h3{font:700 15px/1.28 "Space Grotesk";margin:7px 0 7px}.card-body p{font-size:10px;line-height:1.55;color:#9ca6b2;margin:0}.card-meta{display:flex;justify-content:space-between;gap:8px;color:#737f8d;font-size:9px;margin-top:11px}.video-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07090b70,transparent 55%);pointer-events:none}.play-button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:45px;height:45px;border-radius:50%;background:var(--lime);color:#10160b;display:grid;place-items:center;box-shadow:0 6px 24px #0008}.play-button svg{width:18px;margin-left:2px}.video-badge{position:absolute;left:10px;top:10px;z-index:2;padding:5px 8px;background:#090c0de0;border:1px solid #ffffff25;border-radius:7px;font-size:8px;font-weight:900;letter-spacing:.1em;color:var(--lime)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 17px}.chip{padding:8px 13px;border-radius:999px;background:#151a20;border:1px solid #2a323b;color:#aab3bd;font-size:10px;font-weight:900}.chip:hover{color:#fff;border-color:#6a7d4b}.chip.active{background:var(--lime);border-color:var(--lime);color:#11170c}.select-dark,.date-dark{background:#151a20;border:1px solid #303844;color:#e7ebef;border-radius:10px;padding:9px 11px;font-size:11px;outline:0}.scores-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:17px}
+.empty{padding:30px 18px;background:#11161b;border:1px dashed #303945;border-radius:15px;color:#8994a0;text-align:center;font-size:12px;grid-column:1/-1}.empty strong{display:block;font:700 16px "Space Grotesk";color:#e5e9ed;margin-bottom:5px}.loading{padding:26px;background:#11161b;border-radius:15px;color:#98a3ad;font-size:11px;text-align:center}.error-text{color:#ff8791}
+.table-wrap{overflow:auto;border:1px solid #2a323b;border-radius:15px;background:#11161b}table{width:100%;border-collapse:collapse;min-width:560px;font-size:11px}th{text-align:left;font-size:9px;color:#818d9b;text-transform:uppercase;letter-spacing:.1em;padding:12px;background:#171d24}td{padding:12px;border-top:1px solid #252d36;color:#dce1e5}td.num,th.num{text-align:right}.club{font-weight:800}.club img{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:8px}
+.competition-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.comp-card{padding:15px;display:flex;align-items:center;gap:12px;cursor:pointer}.comp-logo{width:42px;height:42px;display:grid;place-items:center;background:#1e262d;border-radius:12px;font-size:20px;flex:none}.comp-card b{font:700 13px "Space Grotesk";display:block}.comp-card small{color:#88939f;font-size:10px}
+.team-card{padding:15px;text-align:center}.team-logo{height:58px;display:grid;place-items:center;margin-bottom:8px}.team-logo img{width:50px;height:50px;object-fit:contain}.team-card b{font:700 13px "Space Grotesk";display:block}.team-card small{color:#83909d;font-size:9px}.follow-btn{margin-top:11px;border:1px solid #3a4632;background:#1a2417;color:var(--lime);border-radius:9px;padding:7px 10px;font-size:9px;font-weight:900;width:100%}.follow-btn.following{background:#c8f36b;color:#12170d;border-color:#c8f36b}
+.content-split{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:17px}.rail-card{padding:16px;border:1px solid #28313a;background:#12171d;border-radius:15px;margin-bottom:13px}.rail-card h3{font:700 14px "Space Grotesk";margin:0 0 10px}.rail-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #252d36}.rail-row:last-child{border:0}.rail-row img{width:28px;height:28px;object-fit:contain}.rail-row b{font-size:10px;display:block}.rail-row small{font-size:9px;color:#828d99}
+.modal-backdrop{position:fixed;inset:0;background:#000b;backdrop-filter:blur(9px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(850px,100%);max-height:90vh;overflow:auto;border-radius:20px;background:#11161c;border:1px solid #37414b;box-shadow:0 32px 100px #000b}.modal-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#11161cf2;padding:15px 18px;border-bottom:1px solid #28313a;z-index:2}.modal-head h2{font:700 17px "Space Grotesk";margin:0}.close-btn{width:34px;height:34px;border:1px solid #333d47;background:#1b222a;color:#fff;border-radius:10px;font-size:19px}.modal-content{padding:18px}.detail-hero{background:linear-gradient(130deg,#1e2a1c,#171d23);border:1px solid #35432d;border-radius:15px;padding:18px;text-align:center}.detail-comp{font-size:9px;letter-spacing:.14em;color:var(--lime);font-weight:900}.detail-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:16px 0 8px}.detail-team img{width:52px;height:52px;object-fit:contain}.detail-team b{display:block;font-size:11px;margin-top:7px}.detail-score{font:700 33px "Space Grotesk"}.detail-status{color:#a5afb9;font-size:10px;margin-top:4px}.detail-tabs{display:flex;gap:6px;overflow:auto;margin:16px 0}.detail-tabs button{padding:9px 12px;border-radius:9px;background:#1a2027;border:1px solid #303a44;color:#aeb8c2;font-size:10px;font-weight:900;white-space:nowrap}.detail-tabs button.active{background:var(--lime);border-color:var(--lime);color:#11170c}.detail-panel{display:none}.detail-panel.active{display:block}.detail-row{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #26303a;font-size:11px}.detail-row span:first-child{color:#8d98a4}.stat-row{display:grid;grid-template-columns:60px 1fr 60px;align-items:center;gap:12px;text-align:center;padding:10px 0;border-bottom:1px solid #25303a;font-size:10px}.stat-row span:nth-child(2){color:#9ea8b3}.lineup-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.lineup-team h4{font:700 13px "Space Grotesk"}.player-row{padding:8px 0;border-bottom:1px solid #29313a;font-size:10px}.player-no{display:inline-grid;place-items:center;width:23px;height:23px;background:#202830;border-radius:7px;color:var(--lime);margin-right:8px;font-weight:900}
+.video-player{aspect-ratio:16/9;background:#000;border-radius:13px;overflow:hidden}.video-player iframe{width:100%;height:100%;border:0}.video-modal-title{font:700 18px "Space Grotesk";margin:15px 0 6px}.video-modal-meta{font-size:10px;color:#98a2ae}.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.secondary-btn{border:1px solid #38424d;background:#1a2027;color:#e5eaf0;padding:9px 12px;border-radius:9px;font-size:10px;font-weight:900}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,15px);opacity:0;pointer-events:none;z-index:130;background:#e6ffac;color:#10160b;padding:10px 15px;border-radius:11px;font-size:11px;font-weight:900;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-nav{display:none}.footer{border-top:1px solid #242b33;color:#687481;padding:26px 22px 38px;text-align:center;font-size:10px}.footer b{color:#aeb8c2}
+@media(max-width:1120px){.topbar{gap:15px}.brand{min-width:175px}.topnav button{padding:10px 9px;font-size:11px}.app-layout{grid-template-columns:190px minmax(0,1fr);gap:17px}.competition-grid{grid-template-columns:repeat(2,1fr)}.content-split{grid-template-columns:minmax(0,1fr) 230px}}
+@media(max-width:820px){.topbar{height:62px;padding:0 14px;gap:10px}.brand{min-width:0;font-size:19px}.brand-mark{width:40px;height:40px}.topnav{display:none}.top-actions{margin-left:auto}.searchbox{width:min(38vw,170px)}.app-layout{display:block;padding:18px 14px 98px}.sidebar{display:none}.hero-grid{grid-template-columns:1fr}.hero-feature{min-height:300px}.hero-stack{grid-template-columns:1fr 1fr;grid-template-rows:auto}.hero-mini{min-height:145px}.content-split{grid-template-columns:1fr}.rail-desktop{display:none}.mobile-nav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#090b0ef5;border-top:1px solid #28303a;backdrop-filter:blur(18px)}.mobile-nav button{border:0;background:transparent;color:#8f9aa6;display:grid;justify-items:center;gap:3px;font-size:9px;font-weight:900;min-width:48px}.mobile-nav svg{width:18px;height:18px}.mobile-nav button.active{color:var(--lime)}.match-row{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.brand{font-size:17px}.searchbox{width:38vw}.searchbox input{height:37px;font-size:10px}.icon-btn{height:37px;min-width:37px}.hero-feature{min-height:285px}.hero-copy{left:18px;right:17px;bottom:19px}.hero-copy h1{font-size:27px}.hero-stack{gap:9px}.hero-mini{padding:14px;min-height:137px}.hero-mini h3{font-size:14px;margin-top:9px}.hero-mini p{font-size:9px}.match-row{grid-template-columns:1fr 1fr;gap:8px}.match-card{padding:11px}.match-score{font-size:18px}.team-mini img{width:28px;height:28px}.team-mini{font-size:9px}.grid-2,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.news-image,.video-image{height:110px}.card-body{padding:10px}.card-body h3{font-size:12px}.card-body p{font-size:9px}.card-meta{font-size:8px}.competition-grid{grid-template-columns:1fr 1fr;gap:8px}.comp-card{padding:10px;gap:8px}.comp-logo{width:34px;height:34px}.page-title h1{font-size:26px}.section-head h2{font-size:18px}.lineup-grid{grid-template-columns:1fr}.strip span{font-size:9px}.video-badge{font-size:7px}.play-button{width:36px;height:36px}.play-button svg{width:15px}}
+ .match-actions{display:flex;align-items:center;gap:10px}.match-highlight-btn{border:1px solid rgba(199,255,91,.45);background:rgba(199,255,91,.10);color:#d5ff76;border-radius:8px;padding:7px 10px;font-size:10px;font-weight:800;letter-spacing:.04em;cursor:pointer}.match-highlight-btn:active{transform:scale(.97)}@media(max-width:520px){.match-actions{gap:6px}.match-highlight-btn{padding:6px 7px;font-size:9px}} .live-empty-meta{margin-top:10px;color:var(--muted,#9ba0a8);font-size:12px;text-align:center}.live-empty-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}.live-empty-actions .chip{cursor:pointer}
+/* Refined hero-card arrow: reserve text space and give the action a crisp corner anchor. */
+.hero-mini p{max-width:calc(100% - 38px)}
+.hero-mini .mini-arrow{right:13px;bottom:13px;width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(201,255,111,.27);border-radius:50%;background:rgba(8,13,10,.62);box-shadow:0 5px 16px rgba(0,0,0,.24);font-size:21px;line-height:1;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.hero-mini:hover .mini-arrow{transform:translate(2px,-2px);background:rgba(201,255,111,.12);border-color:rgba(201,255,111,.55)}
+@media(max-width:520px){.hero-mini p{max-width:calc(100% - 36px)}.hero-mini .mini-arrow{right:11px;bottom:11px;width:29px;height:29px;font-size:20px}}
+
+.scores-tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.scores-tools .date-dark{flex:1 1 145px;min-width:140px}.scores-tools .select-dark{flex:1 1 150px;min-width:135px}
+.match-scope-toolbar{margin-top:9px}.world-match-groups{display:grid;gap:17px}.world-country-group{min-width:0}.world-country-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px 7px;border-bottom:1px solid #2b333b;margin-bottom:9px}.world-country-heading h3{font:700 16px "Space Grotesk",sans-serif;margin:0;color:#e8edf2}.world-country-heading span,.world-league-heading span{font-size:9px;font-weight:900;letter-spacing:.08em;color:#87939e}.world-league-group{margin:0 0 12px;padding:0 0 10px}.world-league-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:0 2px}.world-league-heading b{font-size:11px;color:#c8f778;letter-spacing:.03em}.match-score-stack{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:74px;max-width:100%;}.match-highlight-btn{white-space:nowrap;max-width:100%;font-size:8px!important;padding:5px 7px!important;letter-spacing:.04em}.match-actions{gap:6px}.highlight-fallback{padding:12px 4px;color:var(--muted,#aab3bd);font-size:13px;line-height:1.55}.highlight-fallback p{margin:0 0 11px}.highlight-fallback .primary-btn{display:inline-flex;text-decoration:none}
+@media(max-width:520px){.scores-tools .date-dark,.scores-tools .select-dark{flex:1 1 calc(50% - 6px);min-width:0}.world-country-heading h3{font-size:14px}.world-league-heading b{font-size:10px}.match-score-stack{min-width:64px;gap:5px}.match-highlight-btn{font-size:7px!important;padding:5px 5px!important}}
+
+
+.world-load-more{text-align:center;padding:18px 8px 8px}.world-load-more p,.world-load-more-note{font-size:10px;color:#87939e;text-align:center;margin:7px 0 0}.world-load-more .chip{min-width:205px;border-color:#718d3f;color:#d6ff8b;font-weight:900}
+</style>
+
+<style id="scorewizard-player-background">
+body.home-page{
+ background-color:#080a0d;background-image:linear-gradient(180deg,rgba(4,7,14,.36) 0%,rgba(4,7,14,.58) 52%,#080a0d 100%),url("/home-background.webp");background-position:center 12%;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;
+}
+body.home-page #view{background:transparent}
+.sw-player-hero{display:flex;align-items:center;gap:18px;padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(125deg,rgba(26,36,54,.95),rgba(13,17,25,.94));margin:18px 0}
+.sw-player-avatar,.sw-result-avatar{display:grid;place-items:center;border-radius:50%;font-weight:800;background:linear-gradient(135deg,#9bdc7b,#2f7551);color:#07110b;flex:0 0 auto}
+.sw-player-avatar{width:76px;height:76px;font-size:32px}
+.sw-player-hero h2{margin:4px 0;font:700 24px "Space Grotesk",sans-serif}
+.sw-player-hero p,.sw-player-bio{color:var(--muted);margin:5px 0}
+.sw-player-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.sw-player-meta>div{padding:14px;border:1px solid var(--line);background:var(--surface);border-radius:13px;min-width:0}
+.sw-player-meta small,.sw-player-meta b{display:block}
+.sw-player-meta small{color:var(--muted);font-size:11px;margin-bottom:6px}
+.sw-player-meta b{font-size:13px;overflow-wrap:anywhere}
+.sw-player-source{font-size:12px;color:var(--muted);margin:20px 0}
+.sw-player-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sw-player-result{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+.sw-result-avatar{width:38px;height:38px;font-size:15px}
+.sw-result-copy{min-width:0;flex:1}.sw-result-copy b,.sw-result-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw-result-copy small{color:var(--muted);font-size:11px;margin-top:4px}
+.sw-result-open{font-size:11px;color:var(--lime);white-space:nowrap}
+@media(max-width:640px){body.home-page{background-attachment:scroll!important;background-position:center top!important}.sw-player-hero{padding:17px;gap:13px}.sw-player-avatar{width:60px;height:60px;font-size:26px}.sw-player-hero h2{font-size:20px}.sw-player-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.sw-player-results{grid-template-columns:1fr}}
+</style>
+
+<link rel="preload" as="image" href="/home-background.webp">
+<link rel="preload" as="image" href="/scorewizard-background.webp">
+<style id="scorewizard-wallpaper-layer">
+html{min-height:100%;background:#070a0f!important}
+body{
+  position:relative!important;
+  isolation:isolate!important;
+  min-height:100vh;
+  background:transparent!important;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(3,7,16,.28) 0%,rgba(3,7,16,.40) 46%,rgba(3,7,16,.54) 100%),
+    url("/scorewizard-background.webp") center center / cover no-repeat;
+}
+#view{background:transparent!important}
+.news-card,.video-card,.team-card,.comp-card{
+  background:#111720!important;
+  border-color:rgba(145,165,190,.2)!important;
+  backdrop-filter:none!important;
+}
+.match-card{
+  background:linear-gradient(145deg,#121923,#0d131b)!important;
+  border-color:rgba(145,165,190,.22)!important;
+  backdrop-filter:none!important;
+}
+@media(max-width:760px){
+  body{min-height:100vh}
+  body::before{background-position:center center}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/" aria-label="ScoreWizard home">
+<span class="brand-mark"><img src="/witch-hat-brown.webp" alt="ScoreWizard witch hat" width="48" height="48"></span>
+<span class="brand-word">Score<span>Wizard</span></span>
+</a>
+<nav class="topnav" id="topNav">
+<button data-page="home" class="active">Home</button><button data-page="scores">Matches</button><button data-page="news">News</button><button data-page="videos">Videos</button><button data-page="competitions">Competitions</button><button data-page="teams">Teams</button>
+</nav>
+<div class="top-actions">
+<label class="searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="searchInput" type="search" placeholder="Search teams, news..."></label>
+<button class="icon-btn" id="favoriteButton" aria-label="Following teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 20-1.4-1.3C5.5 14.1 2 10.9 2 7a5 5 0 0 1 8.5-3.5L12 5l1.5-1.5A5 5 0 0 1 22 7c0 3.9-3.5 7.1-8.6 11.7z"/></svg></button>
+</div>
+</header>
+<div class="app-layout">
+<aside class="sidebar">
+<div class="side-label">Your football</div>
+<nav class="side-nav">
+<button data-page="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+<button data-page="scores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="m12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></svg>Scores & fixtures</button>
+<button data-page="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Football news</button>
+<button data-page="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Videos & highlights</button>
+</nav>
+<div class="side-label">Explore</div>
+<nav class="side-nav">
+<button data-page="competitions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 4h8v4a4 4 0 0 1-8 0zM12 12v5m-5 3h10M5 5H3v2a4 4 0 0 0 5 4m11-6h2v2a4 4 0 0 1-5 4"/></svg>Competitions</button>
+<button data-page="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m2-13h4m-2-2v8"/></svg>Teams & clubs</button>
+<button data-page="following"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/></svg>My following</button>
+</nav>
+<div class="side-note"><b>Your matchday, your way.</b><p>Follow your clubs to make ScoreWizard feel like your football home.</p><button data-page="teams">Find your team&nbsp; →</button></div>
+</aside>
+<main id="view"><div class="loading">Loading your football world…</div></main>
+</div>
+<footer class="footer"><b>ScoreWizard</b> · Football lives here. Match data and media are provided by their respective sources. Video playback opens official publisher embeds.</footer>
+<nav class="mobile-nav" id="mobileNav">
+<button data-page="home" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Home</button>
+<button data-page="scores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Matches</button>
+<button data-page="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>News</button>
+<button data-page="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Video</button>
+<button data-page="teams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m2-13h4"/></svg>Teams</button>
+</nav>
+<div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">ScoreWizard</h2><button class="close-btn" id="modalClose" aria-label="Close">×</button></div><div class="modal-content" id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var LEAGUES=[{"slug":"eng.1","name":"Premier League","country":"England","icon":"🏴"},{"slug":"uefa.champions","name":"Champions League","country":"Europe","icon":"⭐"},{"slug":"uefa.europa","name":"Europa League","country":"Europe","icon":"🏆"},{"slug":"uefa.europa.conf","name":"Conference League","country":"Europe","icon":"🏆"},{"slug":"esp.1","name":"LaLiga","country":"Spain","icon":"🇪🇸"},{"slug":"ita.1","name":"Serie A","country":"Italy","icon":"🇮🇹"},{"slug":"ger.1","name":"Bundesliga","country":"Germany","icon":"🇩🇪"},{"slug":"fra.1","name":"Ligue 1","country":"France","icon":"🇫🇷"},{"slug":"por.1","name":"Primeira Liga","country":"Portugal","icon":"🇵🇹"},{"slug":"ned.1","name":"Eredivisie","country":"Netherlands","icon":"🇳🇱"},{"slug":"usa.1","name":"MLS","country":"USA","icon":"🇺🇸"},{"slug":"fifa.world","name":"FIFA World Cup","country":"International","icon":"🌍"},{"slug":"ind.1","name":"Indian Super League","country":"India","icon":"🇮🇳"},{"slug":"ind.2","name":"I-League","country":"India","icon":"🇮🇳"},{"slug":"sco.1","name":"Scottish Premiership","country":"Scotland","icon":"🏴"},{"slug":"bra.1","name":"Brasileirão","country":"Brazil","icon":"🇧🇷"},{"slug":"afc.cup","name":"AFC Champions League","country":"Asia","icon":"🌏"}];
+var state={page:"home",date:localDate(),league:"all",scoreFilter:"all",matchScope:"all",countryFilter:"all",competitionFilter:"all",worldVisibleLimit:50,newsFilter:"all",videoFilter:"all",highlightQuery:"",news:[],videos:[],matches:[],liveMatches:[],upcomingMatches:[],recentResults:[],liveCheckedAt:null,liveLoading:false,liveError:null,liveRequest:0,upcomingLoading:false,upcomingError:null,recentLoading:false,recentError:null,scoresRequest:0,teams:[],favorites:readFavs(),standings:null};
+var view=document.getElementById("view"),modal=document.getElementById("modal"),modalTitle=document.getElementById("modalTitle"),modalContent=document.getElementById("modalContent"),toastTimer;
+function readFavs(){try{return JSON.parse(localStorage.getItem("scorewizard:favorites")||"[]")}catch(e){return []}}
+function saveFavs(){try{localStorage.setItem("scorewizard:favorites",JSON.stringify(state.favorites))}catch(e){}}
+function localDate(){var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()).split("-");return parts.join("-")}
+function dateKey(s){return String(s||"").replace(/-/g,"")}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function safeUrl(v){try{var u=new URL(v,location.origin);return u.protocol==="https:"?u.href:""}catch(e){return ""}}
+function api(type,params){var q=new URLSearchParams(params||{});q.set("type",type);return fetch("/api/football?"+q.toString(),{headers:{"Accept":"application/json"}}).then(function(r){if(!r.ok)throw new Error("Football data is temporarily unavailable ("+r.status+").");return r.json()})}
+function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},2300)}
+function leagueName(slug){var l=LEAGUES.find(function(x){return x.slug===slug});return l?l.name:"Football"}
+function badgeIcon(){return '<svg viewBox="0 0 48 48" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 34c8-4 14-15 18-28 4 8 10 15 16 20-7 4-18 5-34 8z" fill="currentColor" stroke="none"/><path d="M7 35c11-6 25-7 35-2l-3 7c-11-3-21-2-31 1z" fill="currentColor" stroke="none"/><path d="m33 5 2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#fff" stroke="none"/></svg>'}
+function pageTitle(eyebrow,title,desc,action){return '<div class="page-title"><div><div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1><p>'+desc+'</p></div>'+(action||"")+'</div>'}
+function sectionHead(title,desc,link,page){return '<div class="section-head"><div><h2>'+title+'</h2>'+(desc?'<p>'+desc+'</p>':"")+'</div>'+(link?'<button class="link-btn" data-page="'+page+'">'+link+' →</button>':"")+'</div>'}
+function empty(title,desc){return '<div class="empty"><strong>'+title+'</strong>'+(desc||"")+'</div>'}
+function imageOrFallback(url,cls){var u=safeUrl(url);return u?'<img class="'+(cls||"") + '" src="'+esc(u)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" onerror="this.onerror=null;this.remove();this.parentNode.classList.add(\'image-failed\')">':'<div class="image-placeholder">⚽</div>'}
+function normalizeEvents(d){
+ var source=d.events||d.items||[],seen=new Map();
+ return source.filter(function(ev){
+  var comp=(ev.competitions||[])[0]||{},teams=(comp.competitors||[]).map(function(x){return String(x.team&&(x.team.displayName||x.team.name)||"").toLowerCase().replace(/[^a-z0-9]/g,"")}).filter(Boolean).sort();
+  if(teams.length!==2)return true;
+  var key=teams.join("|"),stamp=new Date(comp.date||ev.date||"").getTime(),prior=seen.get(key)||[];
+  if(Number.isFinite(stamp)&&prior.some(function(old){return Number.isFinite(old)&&Math.abs(stamp-old)<=3*60*60*1000}))return false;
+  prior.push(stamp);seen.set(key,prior);return true;
+ });
+}
+function eventInfo(ev){var comp=(ev.competitions||[])[0]||{},arr=comp.competitors||[],home=arr.find(function(x){return x.homeAway==="home"})||arr[0]||{},away=arr.find(function(x){return x.homeAway==="away"})||arr[1]||{},status=comp.status||ev.status||{},type=status.type||{},leagueSlug=ev._scorewizardLeague||state.league||"all",leagueMeta=LEAGUES.find(function(x){return x.slug===leagueSlug});return {id:ev.id,leagueSlug:leagueSlug,league:ev._scorewizardLeagueName||leagueMeta&&leagueMeta.name||ev.league&&ev.league.name||ev.season&&ev.season.name||comp.series&&comp.series.name||"Football",country:ev._scorewizardCountryName||ev._scorewizardCountry||"Other",competitionId:String(ev._scorewizardCompetitionId||ev.competitionId||leagueSlug||"all"),matchType:ev._scorewizardMatchType||"club",home:home.team&&home.team.displayName||home.team&&home.team.name||"Home",away:away.team&&away.team.displayName||away.team&&away.team.name||"Away",homeLogo:home.team&&home.team.logo||"",awayLogo:away.team&&away.team.logo||"",homeScore:home.score,awayScore:away.score,status:type.shortDetail||type.detail||status.displayClock||"Upcoming",state:type.state||status.state||"pre",clock:status.displayClock||"",date:comp.date||ev.date,venue:comp.venue&&comp.venue.fullName||"",homeId:ev._scorewizardHomeId||home.team&&home.team.id||"",awayId:ev._scorewizardAwayId||away.team&&away.team.id||"",externalId:ev._scorewizardExternalId||"",round:ev._scorewizardRoundName||""}}
+function matchCard(ev){
+ var m=eventInfo(ev),live=m.state==="in"||/live|half|in progress|extra time|penalty shootout/i.test(m.status),finished=m.state==="post"||/full time|ft|final|ended|after penalties|final result only/i.test(m.status);
+ var score=(m.homeScore==null?"–":m.homeScore)+" : "+(m.awayScore==null?"–":m.awayScore);
+ var kick=m.date?new Intl.DateTimeFormat("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}).format(new Date(m.date)):"TBD";
+ var displayScore=live||finished?score:kick;
+ var highlight=finished?'<button type="button" class="match-highlight-btn" data-match-highlights="'+esc(m.id)+'" data-league="'+esc(m.leagueSlug)+'" data-home="'+esc(m.home)+'" data-away="'+esc(m.away)+'" data-competition="'+esc(m.league)+'" data-homeid="'+esc(m.homeId)+'" data-awayid="'+esc(m.awayId)+'" data-competitionid="'+esc(m.competitionId)+'">▶ HIGHLIGHTS</button>':"";
+ return '<article class="match-card" data-match="'+esc(m.id)+'" data-league="'+esc(m.leagueSlug)+'" data-homeid="'+esc(m.homeId)+'" data-awayid="'+esc(m.awayId)+'" data-competitionid="'+esc(m.competitionId)+'"><div class="match-meta"><span>'+esc(m.league)+'</span><span class="match-status '+(live?"live":"")+'">'+(live?'<i class="live-dot" style="display:inline-block;width:6px;height:6px;margin-right:4px"></i>LIVE '+esc(m.clock||m.status||""):finished?"FT":esc(m.status))+'</span></div><div class="match-teams"><div class="team-mini">'+(m.homeLogo?'<img src="'+esc(safeUrl(m.homeLogo))+'" loading="lazy">':'<div style="font-size:25px">⚽</div>')+'<b>'+esc(m.home)+'</b></div><div class="match-score-stack"><div class="match-score">'+esc(displayScore)+'</div>'+highlight+'</div><div class="team-mini">'+(m.awayLogo?'<img src="'+esc(safeUrl(m.awayLogo))+'" loading="lazy">':'<div style="font-size:25px">⚽</div>')+'<b>'+esc(m.away)+'</b></div></div><div class="match-bottom"><span>'+(m.venue?esc(m.venue):esc(m.country)+" · "+esc(m.league))+'</span><div class="match-actions"><b>VIEW MATCH ↗</b></div></div></article>';
+}
+
+function newsImage(a){var im=a.image||a.images&&a.images[0]&&a.images[0].url||a.images&&a.images[0]&&a.images[0].href||"";if(a.images&&a.images[0]&&a.images[0].url)im=a.images[0].url;return im}
+function newsCard(a,large){var title=a.headline||a.title||"Football update",desc=a.description||a.summary||"",url=safeUrl(a.url||a.link||""),img=newsImage(a),src=a.source||a.league||"Football",dt=a.published||a.lastModified||"";return '<article class="news-card"><div class="news-image">'+imageOrFallback(img)+'</div><div class="card-body"><div class="card-tag">'+esc(src)+'</div><h3>'+esc(title)+'</h3><p>'+esc(desc.slice(0,145))+(desc.length>145?"…":"")+'</p><div class="card-meta"><span>'+esc(dt?new Date(dt).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"Latest")+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener">READ STORY ↗</a>':'<span>NEWS</span>')+'</div></div></article>'}
+function videoCard(v){var thumb=v.thumbnail||v.image||v.images&&v.images[0]&&v.images[0].url||"";var id=String(v.id||v.videoId||v.url||"");return '<article class="video-card" data-video="'+esc(id)+'"><div class="video-image">'+imageOrFallback(thumb)+'<span class="video-badge">'+(v.category==="highlights"?"MATCH HIGHLIGHTS":"VIDEO NEWS")+'</span><span class="play-button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></div><div class="card-body"><div class="card-tag">'+esc(v.channel||"Official football video")+'</div><h3>'+esc(v.title||"Football video")+'</h3><div class="card-meta"><span>'+esc(v.published?new Date(v.published).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"Latest upload")+'</span><span>▶ WATCH</span></div></div></article>'}
+function matchEmpty(){if(state.scoreFilter==="live"){var checked=state.liveCheckedAt?new Date(state.liveCheckedAt).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Kolkata"}):"";var title=state.liveError?"Live scoreboard temporarily unavailable":"No live matches right now";var desc=state.liveError?"The live feed could not be reached: "+esc(state.liveError):"The live scoreboard was checked across the available football competitions. Matches will appear here automatically when they are in progress.";return empty(title,desc)+(checked?'<div class="live-empty-meta">Last checked at '+esc(checked)+' IST</div>':'')+'<div class="live-empty-actions"><button class="chip" type="button" data-refresh-live>↻ Refresh live scores</button><button class="chip" type="button" data-scorefilter="upcoming">View upcoming</button></div>'}return empty("No matches found","Try another date or choose a different competition.")}
+function navSync(){document.querySelectorAll("[data-page]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-page")===state.page)})}
+function isLiveEvent(ev){var m=eventInfo(ev),s=String(m.state||"").toLowerCase(),t=String(m.status||"").toLowerCase();return s==="in"||/live|half time|1st half|2nd half|in progress|extra time|penalty shootout/i.test(t)}
+function isFinishedEvent(ev){var m=eventInfo(ev),s=String(m.state||"").toLowerCase(),t=String(m.status||"").toLowerCase();return s==="post"||/full time|finished|after extra time|after penalties|final|ft$/i.test(t)}
+function isUpcomingEvent(ev){
+ var m=eventInfo(ev),s=String(m.state||"").toLowerCase(),t=String(m.status||"").toLowerCase(),kickoff=Date.parse(m.date||"");
+ if(!Number.isFinite(kickoff)||kickoff<=Date.now())return false;
+ if(isLiveEvent(ev)||isFinishedEvent(ev))return false;
+ if(/cancelled|canceled|abandoned|suspended|awarded|walkover/i.test(t))return false;
+ return s==="pre"||/scheduled|not started|postponed/i.test(t);
+}
+
+function renderHome(){
+ var feature=state.news[0]||{},img=newsImage(feature),title=feature.headline||"Every moment. Every match. Every story.",desc=feature.description||"Your football world, brought together in one place. Follow live scores, breaking stories and official match videos.";
+ var live=state.liveMatches.filter(isLiveEvent).slice(0,4);
+ var upcoming=state.upcomingMatches.filter(isUpcomingEvent).sort(function(a,b){return new Date(eventInfo(a).date||0)-new Date(eventInfo(b).date||0)}).slice(0,4);
+ var recent=state.recentResults.filter(isFinishedEvent).sort(function(a,b){return new Date(eventInfo(b).date||0)-new Date(eventInfo(a).date||0)}).slice(0,4);
+ var stories=state.news.slice(0,4),clips=state.videos.slice(0,3);
+ var liveSection=live.length?'<section class="section">'+sectionHead("Live right now","Live scores · refreshed every 20 seconds","VIEW ALL","scores")+'<div class="match-row">'+live.map(matchCard).join("")+'</div></section>':'<section class="section"><div class="section-head"><div><h2>Live matches</h2><p>No live matches at the moment · next kick-offs are listed below.</p></div><button class="link-btn" data-page="scores">ALL MATCHES →</button></div></section>';
+ var upcomingContent=upcoming.length?upcoming.map(matchCard).join(""):(state.upcomingError?empty("Fixtures temporarily unavailable",esc(state.upcomingError)):state.upcomingLoading?empty("Loading upcoming fixtures","Checking the next seven days across your competitions."):empty("No upcoming fixtures in the next 7 days","Try another competition or check the match centre calendar."));
+ var upcomingSection='<section class="section">'+sectionHead("Next kick-offs","Upcoming fixtures · next 7 days","VIEW ALL","scores")+'<div class="match-row">'+upcomingContent+'</div></section>';
+ var recentSection=recent.length?'<section class="section">'+sectionHead("Latest results","Completed matches · last 3 days","ALL RESULTS","scores")+'<div class="match-row">'+recent.map(matchCard).join("")+'</div></section>':"";
+ return '<div class="hero-grid"><div class="hero-feature">'+(img?'<img src="'+esc(safeUrl(img))+'" alt="" loading="lazy">':"")+'<div class="hero-copy"><div class="kicker">THE FOOTBALL WORLD, IN ONE PLACE</div><h1>'+esc(title)+'</h1><p>'+esc(desc.slice(0,190))+'</p><button class="primary-btn" data-page="news">Explore top stories&nbsp; →</button></div></div><div class="hero-stack"><div class="hero-mini video"><div class="mini-icon">'+badgeIcon()+'</div><h3>Watch the moments<br>that matter.</h3><p>Official highlights, goals and football video stories.</p><span class="mini-arrow">↗</span><button data-page="videos" style="position:absolute;inset:0;opacity:0">Open video centre</button></div><div class="hero-mini"><div class="mini-icon">⚽</div><h3>Never miss a<br>matchday.</h3><p>Live scores, fixtures and match centres from around the world.</p><span class="mini-arrow">↗</span><button data-page="scores" style="position:absolute;inset:0;opacity:0">Open matches</button></div></div></div><div class="strip"><i class="live-dot"></i><strong>MATCHDAY CENTRE</strong><span id="todayLabel">Live scores and the latest fixtures</span><button class="right" data-page="scores">ALL MATCHES ↗</button></div>'+liveSection+upcomingSection+recentSection+'<section class="section">'+sectionHead("Top stories","The latest from the world of football","MORE NEWS","news")+'<div class="grid-2">'+(stories.length?stories.map(newsCard).join(""):empty("Loading football news","Fresh stories will appear here as the feed responds."))+'</div></section><section class="section">'+sectionHead("Watch football","Highlights, goals and video stories from official channels","OPEN VIDEO CENTRE","videos")+'<div class="grid-3">'+(clips.length?clips.map(videoCard).join(""):empty("Loading videos","Official highlights and video news are being fetched."))+'</div></section>';
+}function matchSourceForScores(){return state.scoreFilter==="live"?state.liveMatches:state.matches}
+function isNationalFixture(m){return m.matchType==="international"}
+function filteredMatchesForScores(){
+ var source=matchSourceForScores();
+ return source.filter(function(ev){
+  var m=eventInfo(ev),st=String(m.state||"").toLowerCase(),status=String(m.status||"").toLowerCase();
+  var live=st==="in"||/live|half time|1st half|2nd half|in progress|extra time|penalty shootout/i.test(status);
+  var fin=st==="post"||/full time|finished|final|ended|after extra time|after penalties|final result only|ft$/i.test(status);
+  if(state.scoreFilter==="live"&&!live)return false;
+  if(state.scoreFilter==="finished"&&!fin)return false;
+  if(state.scoreFilter==="upcoming"&&!isUpcomingEvent(ev))return false;
+  if(state.matchScope==="club"&&m.matchType!=="club")return false;
+  if(state.matchScope==="international"&&m.matchType!=="international")return false;
+  if(state.countryFilter!=="all"&&m.country!==state.countryFilter)return false;
+  if(state.competitionFilter!=="all"&&m.competitionId!==state.competitionFilter)return false;
+  return true;
+ });
+}
+
+function renderWorldMatchGroups(events){
+ var limit=Math.max(50,Number(state.worldVisibleLimit)||50),visible=events.slice(0,limit),countries=new Map();
+ visible.forEach(function(ev){var m=eventInfo(ev),country=m.country||"Other",key=m.competitionId||m.league;if(!countries.has(country))countries.set(country,new Map());var leagues=countries.get(country);if(!leagues.has(key))leagues.set(key,{name:m.league,events:[]});leagues.get(key).events.push(ev)});
+ return Array.from(countries.keys()).sort(function(a,b){if(a==="International")return -1;if(b==="International")return 1;return a.localeCompare(b)}).map(function(country){
+  var leagues=countries.get(country),body=Array.from(leagues.values()).sort(function(a,b){return a.name.localeCompare(b.name)}).map(function(group){
+   group.events.sort(function(a,b){return new Date(eventInfo(a).date||0)-new Date(eventInfo(b).date||0)});
+   return '<section class="world-league-group"><div class="world-league-heading"><b>'+esc(group.name)+'</b><span>'+group.events.length+' MATCH'+(group.events.length===1?"":"ES")+'</span></div><div class="grid-2">'+group.events.map(matchCard).join("")+'</div></section>';
+  }).join("");
+  return '<section class="world-country-group"><div class="world-country-heading"><h3>'+esc(country)+'</h3><span>'+Array.from(leagues.values()).reduce(function(n,x){return n+x.events.length},0)+' matches shown</span></div>'+body+'</section>';
+ }).join("");
+}
+function renderScores(){
+ var source=matchSourceForScores();
+ var scopeMatches=source.filter(function(ev){var m=eventInfo(ev);return state.matchScope==="all"||(state.matchScope==="club"?m.matchType==="club":m.matchType==="international")});
+ var countryOptions=Array.from(new Set(scopeMatches.map(function(ev){return eventInfo(ev).country||"Other"}))).sort(function(a,b){if(a==="International")return -1;if(b==="International")return 1;return a.localeCompare(b)});
+ var competitionBase=scopeMatches.filter(function(ev){return state.countryFilter==="all"||eventInfo(ev).country===state.countryFilter});
+ var competitionMap=new Map();competitionBase.forEach(function(ev){var m=eventInfo(ev);if(!competitionMap.has(m.competitionId))competitionMap.set(m.competitionId,m.league)});
+ var competitionOptions=Array.from(competitionMap.entries()).sort(function(a,b){return a[1].localeCompare(b[1])});
+ var filtered=filteredMatchesForScores(),groups=renderWorldMatchGroups(filtered);
+ var heading=state.countryFilter!=="all"?state.countryFilter:state.competitionFilter!=="all"?(competitionMap.get(state.competitionFilter)||"Selected competition"):state.matchScope==="club"?"Club football":state.matchScope==="international"?"International football":"All competitions · World football";
+ var dateLabel=state.date===localDate()?"Selected day":new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"}).format(new Date(state.date+"T12:00:00+05:30"));
+ return pageTitle("MATCH CENTRE","Scores & fixtures","Worldwide football · club competitions and national teams · live scores, fixtures and results.")+
+ '<div class="scores-tools"><input class="date-dark" id="scoreDate" type="date" value="'+esc(state.date)+'"><select class="select-dark" id="scoreCountry"><option value="all">All countries</option>'+countryOptions.map(function(c){return '<option value="'+esc(c)+'" '+(state.countryFilter===c?"selected":"")+'>'+esc(c)+'</option>'}).join("")+'</select><select class="select-dark" id="scoreCompetition"><option value="all">All leagues & cups</option>'+competitionOptions.map(function(x){return '<option value="'+esc(x[0])+'" '+(state.competitionFilter===x[0]?"selected":"")+'>'+esc(x[1])+'</option>'}).join("")+'</select><button class="chip" id="todayBtn">Today</button></div>'+
+ '<div class="toolbar"><button class="chip '+(state.scoreFilter==="all"?"active":"")+'" data-scorefilter="all">All matches</button><button class="chip '+(state.scoreFilter==="live"?"active":"")+'" data-scorefilter="live">🔴 Live</button><button class="chip '+(state.scoreFilter==="upcoming"?"active":"")+'" data-scorefilter="upcoming">Upcoming</button><button class="chip '+(state.scoreFilter==="finished"?"active":"")+'" data-scorefilter="finished">Results</button></div>'+
+ '<div class="toolbar match-scope-toolbar"><button class="chip '+(state.matchScope==="all"?"active":"")+'" data-matchscope="all">All football</button><button class="chip '+(state.matchScope==="club"?"active":"")+'" data-matchscope="club">Club matches</button><button class="chip '+(state.matchScope==="international"?"active":"")+'" data-matchscope="international">National teams</button></div>'+
+ '<div class="section-head"><div><h2>'+esc(heading)+'</h2><p>'+esc(dateLabel)+' · '+filtered.length+' matches · grouped by country and competition</p></div><button class="link-btn" id="refreshScores">↻ Refresh</button></div>'+
+ '<div class="world-match-groups">'+(filtered.length?groups:matchEmpty())+'</div>'+(filtered.length>(state.worldVisibleLimit||50)?'<div class="world-load-more"><button class="chip" data-load-world>LOAD NEXT 50 MATCHES ↓</button><p>Showing '+Math.min(filtered.length,state.worldVisibleLimit||50)+' of '+filtered.length+' matches</p></div>':filtered.length?'<div class="world-load-more-note">Showing all '+filtered.length+' matches</div>':'');
+}
+function renderNews(){var news=state.news.slice();if(state.newsFilter!=="all"){news=news.filter(function(n){var s=(n.source||n.league||"").toLowerCase(),t=(n.headline||n.title||"").toLowerCase();if(state.newsFilter==="transfers")return /transfer|sign|deal|loan|rumour|rumor/i.test(t);return s.indexOf(state.newsFilter)>=0||t.indexOf(state.newsFilter)>=0})}return pageTitle("THE LATEST","Football news","Breaking stories, match reports, transfer updates and analysis from across the game.")+'<div class="toolbar"><button class="chip '+(state.newsFilter==="all"?"active":"")+'" data-newsfilter="all">Top news</button><button class="chip '+(state.newsFilter==="transfers"?"active":"")+'" data-newsfilter="transfers">Transfers</button><button class="chip '+(state.newsFilter==="premier"?"active":"")+'" data-newsfilter="premier">Premier League</button><button class="chip '+(state.newsFilter==="champions"?"active":"")+'" data-newsfilter="champions">Champions League</button><button class="chip '+(state.newsFilter==="laliga"?"active":"")+'" data-newsfilter="laliga">LaLiga</button></div><div class="section-head"><div><h2>Latest headlines</h2><p>Updated from football news feeds.</p></div><button class="link-btn" id="refreshNews">↻ Refresh</button></div><div class="grid-2">'+(news.length?news.map(newsCard).join(""):empty("No stories in this filter","Choose Top news or refresh to see the latest articles."))+'</div>'}
+function renderVideos(){var v=state.videos.slice();if(state.videoFilter==="highlights"){var allHighlights=v.filter(function(x){return x.category==="highlights"});if(state.highlightQuery){var q=state.highlightQuery.toLowerCase().split("|").filter(Boolean);var matched=allHighlights.filter(function(x){var t=(x.title+" "+(x.channel||"")).toLowerCase();return q.some(function(n){return n.length>2&&t.indexOf(n)>=0})});v=matched.length?matched:allHighlights}else v=allHighlights;}if(state.videoFilter==="news")v=v.filter(function(x){return x.category==="news"});return pageTitle("SCOREWIZARD VIDEO","Watch football","Match highlights, goals, interviews and video news from official football channels.")+'<div class="toolbar"><button class="chip '+(state.videoFilter==="all"?"active":"")+'" data-videofilter="all">All videos</button><button class="chip '+(state.videoFilter==="highlights"?"active":"")+'" data-videofilter="highlights">Match highlights</button><button class="chip '+(state.videoFilter==="news"?"active":"")+'" data-videofilter="news">Video news</button></div><div class="section-head"><div><h2>Match highlights</h2><p>Recent match clips from official competition channels.</p></div><a class="link-btn" href="https://www.premierleague.com/en/video" target="_blank" rel="noopener">Premier League video ↗</a></div><div class="grid-3">'+(v.filter(function(x){return x.category==="highlights"}).length?v.filter(function(x){return x.category==="highlights"}).map(videoCard).join(""):empty("No highlights in this feed right now","The official channels may not have a recent highlight upload."))+'</div><section class="section">'+sectionHead("Video news & features","Interviews, analysis, features and football stories","", "")+'<div class="grid-3">'+(v.filter(function(x){return x.category==="news"}).length?v.filter(function(x){return x.category==="news"}).map(videoCard).join(""):empty("No video-news clips in this feed","Check back after the official channels publish a new video."))+'</div></section>'}
+function renderCompetitions(){return pageTitle("THE BIG STAGE","Competitions","Explore tables, clubs and the race for every title.")+'<div class="competition-grid">'+LEAGUES.map(function(l){return '<article class="comp-card" data-competition="'+esc(l.slug)+'"><div class="comp-logo">'+l.icon+'</div><div><b>'+esc(l.name)+'</b><small>'+esc(l.country)+' · Open standings ↗</small></div></article>'}).join("")+'</div><div id="standingsMount" class="section"></div>'}
+function teamData(t){return t.team||t}
+function renderTeams(){var teams=state.teams;return pageTitle("FIND YOUR CLUB","Teams & clubs","Discover clubs, open their squad and follow your favourites.")+'<div class="toolbar" id="teamFilters">'+LEAGUES.map(function(l){return '<button class="chip '+(state.league===l.slug?"active":"")+'" data-teamleague="'+esc(l.slug)+'">'+esc(l.name)+'</button>'}).join("")+'</div><div class="section-head"><div><h2>'+esc(leagueName(state.league==="all"?"eng.1":state.league))+'</h2><p>Select a club to open its profile and available squad information.</p></div><button class="link-btn" id="refreshTeams">↻ Refresh</button></div><div class="grid-3">'+(teams.length?teams.map(teamCard).join(""):empty("Choose a competition","Select a league above to load its clubs."))+'</div>'}
+function teamCard(t){var x=teamData(t),name=x.displayName||x.name||"Club",id=x.id||t.id,logo=x.logos&&x.logos[0]&&x.logos[0].href||x.logo||"",slug=t.slug||state.league,following=state.favorites.some(function(f){return f.id===String(id)||f.name===name});return '<article class="team-card"><div class="team-logo">'+(logo?'<img src="'+esc(safeUrl(logo))+'" loading="lazy">':'⚽')+'</div><b>'+esc(name)+'</b><small>'+esc(x.location||leagueName(slug))+'</small><button class="follow-btn '+(following?"following":"")+'" data-follow="'+esc(id)+'" data-followname="'+esc(name)+'" data-followleague="'+esc(slug)+'">'+(following?"✓ FOLLOWING":"＋ FOLLOW TEAM")+'</button><button class="link-btn" style="margin-top:6px" data-team="'+esc(id)+'" data-teamname="'+esc(name)+'" data-teamleague="'+esc(slug)+'">OPEN CLUB →</button></article>'}
+function renderFollowing(){var f=state.favorites;return pageTitle("YOUR FOOTBALL","My following","Your favourite clubs, saved on this device.")+'<div class="grid-3">'+(f.length?f.map(function(x){return '<article class="team-card"><div class="team-logo">⚽</div><b>'+esc(x.name)+'</b><small>'+esc(leagueName(x.league))+'</small><button class="follow-btn following" data-unfollow="'+esc(x.id)+'">✓ FOLLOWING · REMOVE</button></article>'}).join(""):empty("No clubs followed yet","Visit Teams & clubs and tap Follow team to personalise this list."))+'</div>'}
+function render(){navSync();if(state.page==="home")view.innerHTML=renderHome();else if(state.page==="scores")view.innerHTML=renderScores();else if(state.page==="news")view.innerHTML=renderNews();else if(state.page==="videos")view.innerHTML=renderVideos();else if(state.page==="competitions")view.innerHTML=renderCompetitions();else if(state.page==="teams")view.innerHTML=renderTeams();else view.innerHTML=renderFollowing();var label=document.getElementById("todayLabel");if(label)label.textContent=new Intl.DateTimeFormat("en-IN",{weekday:"short",day:"numeric",month:"short",timeZone:"Asia/Kolkata"}).format(new Date())+" · Global fixtures";document.title="ScoreWizard — "+({home:"Football lives here",scores:"Scores & fixtures",news:"Football news",videos:"Videos & highlights",competitions:"Competitions",teams:"Teams & clubs",following:"My following"}[state.page]||"Football")}
+function setPage(p){state.page=p;render();window.scrollTo({top:0,behavior:"smooth"});if(p==="scores"){loadScores();loadLive()}if(p==="home"){loadLive();loadUpcoming();loadRecentResults()}if(p==="news"&&state.news.length===0)loadNews();if(p==="videos"&&state.videos.length===0)loadVideos();if(p==="teams"&&state.teams.length===0){state.league="eng.1";loadTeams()}if(p==="competitions"&&!state.standings){loadStandings("eng.1")}}
+function loadScores(){var req=++state.scoresRequest,kind=state.scoreFilter==="upcoming"?"upcoming":"scores";api(kind,{date:dateKey(state.date),league:"all"}).then(function(d){if(req!==state.scoresRequest)return;state.matches=normalizeEvents(d);if(state.page==="home"||(state.page==="scores"&&state.scoreFilter!=="live"))render()}).catch(function(e){if(req===state.scoresRequest&&state.page==="scores"&&state.scoreFilter!=="live")view.innerHTML=renderScores()+empty("Scores unavailable",esc(e.message))})}function loadUpcoming(){if(state.upcomingLoading)return;state.upcomingLoading=true;state.upcomingError=null;api("upcoming",{date:dateKey(localDate()),league:"all"}).then(function(d){state.upcomingMatches=normalizeEvents(d).filter(isUpcomingEvent);state.upcomingError=null;if(state.page==="home")render()}).catch(function(e){state.upcomingError=e.message;if(state.page==="home")render()}).finally(function(){state.upcomingLoading=false})}
+function loadRecentResults(){if(state.recentLoading)return;state.recentLoading=true;state.recentError=null;api("recent",{date:dateKey(localDate()),league:"all"}).then(function(d){state.recentResults=normalizeEvents(d).filter(isFinishedEvent);state.recentError=null;if(state.page==="home")render()}).catch(function(e){state.recentError=e.message;if(state.page==="home")render()}).finally(function(){state.recentLoading=false})}
+
+function loadLive(){if(state.liveLoading)return;state.liveLoading=true;state.liveError=null;var request=++state.liveRequest;api("live",{league:"all",date:dateKey(state.date)}).then(function(d){if(request!==state.liveRequest)return;state.liveMatches=normalizeEvents(d).filter(isLiveEvent);state.liveCheckedAt=d.checkedAt||new Date().toISOString();state.liveError=null;if(state.page==="home"||(state.page==="scores"&&state.scoreFilter==="live"))render()}).catch(function(e){if(request!==state.liveRequest)return;state.liveError=e.message;state.liveMatches=[];if(state.page==="home"||(state.page==="scores"&&state.scoreFilter==="live"))render()}).finally(function(){if(request===state.liveRequest)state.liveLoading=false})}
+var mediaPromise=null;
+function mediaFeed(){if(!mediaPromise){mediaPromise=fetch("/api/media",{headers:{"Accept":"application/json"}}).then(function(r){if(!r.ok)throw new Error("Media feed unavailable");return r.json()}).catch(function(){mediaPromise=null;return {articles:[],videos:[]}})}return mediaPromise}
+function mediaArticleId(a){var u=String(a&&(a.url||a.link)||"");var m=u.match(/\/id\/(\d+)/i);return m?m[1]:String(a&&a.id||"")}
+var mediaPromise=null;
+function mediaFeed(){if(!mediaPromise){mediaPromise=fetch("/api/media",{headers:{"Accept":"application/json"}}).then(function(r){if(!r.ok)throw new Error("Media feed unavailable");return r.json()}).catch(function(){mediaPromise=null;return {articles:[],videos:[]}})}return mediaPromise}
+function loadNews(){Promise.all([api("news",{}).catch(function(){return {articles:[]}}),mediaFeed()]).then(function(all){var original=all[0]&&all[0].articles||[],media=all[1]||{},feed=media.articles||[];state.news=(feed.length?feed:original).map(function(a){var copy=Object.assign({},a);if(!copy.image&&copy.images&&copy.images[0])copy.image=copy.images[0].url||copy.images[0].href||"";return copy});if(state.page==="home"||state.page==="news")render()}).catch(function(e){if(state.page==="news")view.innerHTML=renderNews()+empty("News feed unavailable",esc(e.message))})}
+function loadVideos(){Promise.all([api("videos",{}).catch(function(){return {videos:[]}}),mediaFeed()]).then(function(all){var d=all[0]||{},media=all[1]||{};state.videos=(d.videos&&d.videos.length)?d.videos:(media.videos||[]);if(state.page==="home"||state.page==="videos")render()}).catch(function(e){if(state.page==="videos")view.innerHTML=renderVideos()+empty("Video feed unavailable",esc(e.message))})}
+function loadTeams(){api("teams",{league:state.league}).then(function(d){var arr=d.teams||[];state.teams=arr.map(function(t){return Object.assign({},t,{slug:state.league})});if(state.page==="teams")render()}).catch(function(e){if(state.page==="teams")view.innerHTML=renderTeams()+empty("Clubs unavailable",esc(e.message))})}
+function flattenEntries(x,out){if(!x)return;if(Array.isArray(x)){x.forEach(function(y){flattenEntries(y,out)});return}if(typeof x!=="object")return;if(Array.isArray(x.entries))out.push.apply(out,x.entries);Object.keys(x).forEach(function(k){if(k!=="entries")flattenEntries(x[k],out)})}
+function loadStandings(slug){api("standings",{league:slug}).then(function(d){state.standings={slug:slug,data:d};var mount=document.getElementById("standingsMount");if(mount)mount.innerHTML=standingsHtml(d,slug)}).catch(function(e){var mount=document.getElementById("standingsMount");if(mount)mount.innerHTML=empty("Standings unavailable",esc(e.message))})}
+function standingsHtml(d,slug){var entries=[];flattenEntries(d,entries);var seen={};entries=entries.filter(function(e){var id=e.team&&e.team.id||e.id;if(!id||seen[id])return false;seen[id]=true;return true}).sort(function(a,b){return (Number((b.stats||[]).find(function(s){return s.name==="points"})?.value)||0)-(Number((a.stats||[]).find(function(s){return s.name==="points"})?.value)||0)});function stat(e,k){var s=(e.stats||[]).find(function(x){return x.name===k||x.abbreviation===k});return s?(s.displayValue||s.value):"–"}return '<div class="section-head"><div><h2>'+esc(leagueName(slug))+' standings</h2><p>Competition table from the football data feed.</p></div></div>'+(entries.length?'<div class="table-wrap"><table><thead><tr><th>#</th><th>Club</th><th class="num">P</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">Pts</th></tr></thead><tbody>'+entries.map(function(e,i){var t=e.team||{};var logo=t.logos&&t.logos[0]&&t.logos[0].href||"";return '<tr><td>'+(i+1)+'</td><td class="club">'+(logo?'<img src="'+esc(safeUrl(logo))+'">':"")+esc(t.displayName||t.name||"Club")+'</td><td class="num">'+esc(stat(e,"gamesPlayed"))+'</td><td class="num">'+esc(stat(e,"wins"))+'</td><td class="num">'+esc(stat(e,"ties"))+'</td><td class="num">'+esc(stat(e,"losses"))+'</td><td class="num"><b>'+esc(stat(e,"points"))+'</b></td></tr>'}).join("")+'</tbody></table></div>':empty("No standings returned","Choose another competition or try again later."))}
+function openModal(title,content){modalTitle.textContent=title;modalContent.innerHTML=content;modal.classList.add("show");document.body.style.overflow="hidden"}
+function closeModal(){modal.classList.remove("show");document.body.style.overflow=""}
+function matchDetails(id,league,homeId,awayId,competitionId){openModal("Loading match centre…",'<div class="loading">Getting the latest match information…</div>');api("summary",{id:id,league:league||state.league,homeId:homeId||"",awayId:awayId||"",competitionId:competitionId||""}).then(function(d){var h=d.header||{},comp=(h.competitions||[])[0]||{},cs=comp.competitors||[],home=cs.find(function(x){return x.homeAway==="home"})||cs[0]||{},away=cs.find(function(x){return x.homeAway==="away"})||cs[1]||{},ht=home.team||{},at=away.team||{};modalTitle.textContent=(ht.displayName||ht.name||"Home")+" vs "+(at.displayName||at.name||"Away");var status=comp.status&&comp.status.type&&comp.status.type.detail||"Match centre",score=(home.score==null?"–":home.score)+" : "+(away.score==null?"–":away.score),eventList=d.keyEvents||[],html='<div class="detail-hero"><div class="detail-comp">'+esc(h.league&&h.league.name||"FOOTBALL")+'</div><div class="detail-teams"><div class="detail-team">'+(ht.logo?'<img src="'+esc(safeUrl(ht.logo))+'">':"⚽")+'<b>'+esc(ht.displayName||ht.name||"Home")+'</b></div><div><div class="detail-score">'+esc(score)+'</div><div class="detail-status">'+esc(status)+'</div></div><div class="detail-team">'+(at.logo?'<img src="'+esc(safeUrl(at.logo))+'">':"⚽")+'<b>'+esc(at.displayName||at.name||"Away")+'</b></div></div><div class="detail-status">'+esc(comp.date?new Date(comp.date).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Kolkata"}):"")+'</div></div><div class="detail-tabs"><button class="active" data-detailtab="overview">Overview</button><button data-detailtab="stats">Stats</button><button data-detailtab="lineups">Line-ups</button><button data-detailtab="timeline">Timeline</button></div>';
+var venue=d.gameInfo&&d.gameInfo.venue&&d.gameInfo.venue.fullName;var goals=eventList.filter(function(x){return x.scoringPlay||/goal/i.test(x.type&&x.type.text||"")});html+='<div class="detail-panel active" data-detailpanel="overview">'+(venue?'<div class="detail-row"><span>Stadium</span><b>'+esc(venue)+'</b></div>':"")+(goals.length?goals.map(function(x){return '<div class="detail-row"><span>'+esc(x.clock&&x.clock.displayValue||"")+'</span><b>⚽ '+esc(x.text||x.shortText||"Goal")+'</b></div>'}).join(""):'<div class="detail-row"><span>Match overview</span><b>Event information will appear when available.</b></div>')+'</div>';
+var bt=d.boxscore&&d.boxscore.teams||[],hs=(bt.find(function(x){return x.homeAway==="home"})||bt[0]||{}).statistics||[],as=(bt.find(function(x){return x.homeAway==="away"})||bt[1]||{}).statistics||[],keys=["possessionPct","expectedGoals","totalShots","shotsOnTarget","bigChances","wonCorners","offsides","accuratePasses","totalPasses","redCards","attacks","shotsOffTarget","shotsBlocked","hitWoodwork","expectedGoalsOnTarget","freeKicks","shotsInsideBox","shotsOutsideBox","expectedAssists","crossesCompleted","passesOwnHalf","passesOppositionHalf","longPassesCompleted","throwIns","keyPasses","passesIntoFinalThird","backwardPasses","goalKicks","interceptions","expectedGoalsConceded","tacklesWon","clearances","errorLedToGoal","duelsWon","aerialDuelsWon","groundDuelsWon","wasFouled","successfulDribbles","wasDribbledPast","finalThirdPossessionWon","possessionLost","foulsCommitted","yellowCards","substitutions"];html+='<div class="detail-panel" data-detailpanel="stats">'+(keys.map(function(k){var x=hs.find(function(s){return s.name===k}),y=as.find(function(s){return s.name===k});return x||y?'<div class="stat-row"><span>'+esc(x&&x.displayValue||"–")+'</span><span>'+esc(x&&x.label||y&&y.label||k)+'</span><span>'+esc(y&&y.displayValue||"–")+'</span></div>':""}).join("")||'<div class="detail-row">Detailed stats are not available for this match.</div>')+'</div>';
+html+='<div class="detail-panel" data-detailpanel="lineups"><div class="lineup-grid">'+(d.rosters||[]).map(function(team){var arr=team.roster||[];return '<div class="lineup-team"><h4>'+esc(team.team&&team.team.displayName||"Team")+(team.formation?' · '+esc(team.formation):"")+'</h4>'+arr.slice(0,30).map(function(p){var a=p.athlete||{};return '<div class="player-row"><span class="player-no">'+esc(p.jersey||"–")+'</span>'+esc(a.displayName||a.fullName||"Player")+(p.position?'<small style="margin-left:auto;color:var(--muted)">'+esc(p.position)+'</small>':"")+'</div>'}).join("")+'</div>'}).join("")+'</div>'+((d.rosters||[]).length?"":'<div class="detail-row">Line-ups have not been published for this match.</div>')+'</div>';
+var timeline=eventList.length?eventList:(d.commentary||[]).map(function(x){return x.play||x});html+='<div class="detail-panel" data-detailpanel="timeline">'+(timeline.length?timeline.map(function(x){return '<div class="detail-row"><span>'+esc(x.clock&&x.clock.displayValue||"")+'</span><b>'+esc(x.text||x.shortText||x.type&&x.type.text||"Match event")+'</b></div>'}).join(""):'<div class="detail-row">Live commentary is not available for this match.</div>')+'</div>';modalContent.innerHTML=html}).catch(function(e){modalContent.innerHTML=empty("Match centre unavailable",esc(e.message))})}
+function teamDetails(id,name,league){openModal(name,'<div class="loading">Loading club information and squad…</div>');Promise.all([api("team",{id:id,league:league}),api("roster",{id:id,league:league})]).then(function(r){var d=r[0],s=r[1],t=d.team||d,players=s.athletes||s.players||[];if(s.teams&&s.teams[0]&&s.teams[0].athletes)players=s.teams[0].athletes;var logo=t.logos&&t.logos[0]&&t.logos[0].href||"";modalContent.innerHTML='<div class="detail-hero">'+(logo?'<img src="'+esc(safeUrl(logo))+'" style="width:60px;height:60px;object-fit:contain">':"⚽")+'<div class="detail-comp">CLUB PROFILE</div><h2 style="font:700 22px Space Grotesk;margin:8px 0">'+esc(t.displayName||t.name||name)+'</h2><div class="detail-status">'+esc(t.location||leagueName(league))+'</div></div><div class="detail-row"><span>Squad</span><b>'+players.length+' players listed</b></div>'+(players.slice(0,50).map(function(p){var a=p.athlete||p;return '<div class="detail-row"><span>'+esc(a.position&&a.position.abbreviation||p.position||"Player")+'</span><b>'+esc(a.displayName||a.fullName||a.name||"Player")+'</b></div>'}).join("")||'<div class="detail-row">Squad is not available from this source.</div>')}).catch(function(e){modalContent.innerHTML=empty("Club profile unavailable",esc(e.message))})}
+function toggleFollow(id,name,league){var ix=state.favorites.findIndex(function(f){return f.id===String(id)||f.name===name});if(ix>=0){state.favorites.splice(ix,1);toast(name+" removed from following")}else{state.favorites.push({id:String(id),name:name,league:league});toast("Following "+name)}saveFavs();render()}
+function playVideo(id){var v=state.videos.find(function(x){return String(x.id||x.videoId||x.url)===String(id)});if(!v)return;var yt=findYouTubeId(v);if(yt){var url="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(yt)+"?autoplay=1&rel=0";openModal("Now playing",'<div class="video-player"><iframe src="'+esc(url)+'" title="'+esc(v.title||"Football video")+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-modal-title">'+esc(v.title||"Football video")+'</div><div class="video-modal-meta">'+esc(v.channel||"Official football channel")+'</div><div class="modal-actions"><a class="secondary-btn" href="'+esc(safeUrl(v.url||("https://www.youtube.com/watch?v="+yt)))+'" target="_blank" rel="noopener">Open publisher video ↗</a></div>');return}var publisher=safeUrl(v.url||v.videoUrl||"");if(publisher){openModal(v.title||"Watch football video",'<div class="highlight-fallback"><p>This clip is hosted by the official publisher.</p><a class="primary-btn" href="'+esc(publisher)+'" target="_blank" rel="noopener">Watch on '+esc(v.channel||"ESPN")+' ↗</a></div>');return}toast("This video link is not available yet")}
+function findYouTubeId(video){
+ if(!video)return "";
+ if(video.id&&/^[A-Za-z0-9_-]{11}$/.test(String(video.id)))return String(video.id);
+ var url=String(video.url||video.embedUrl||video.embedElement||"");
+ var match=url.match(/[?&]v=([A-Za-z0-9_-]{11})/)||url.match(/youtu\.be\/([A-Za-z0-9_-]{11})/)||url.match(/youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{11})/);
+ return match?match[1]:"";
+}
+function showMatchHighlights(button){
+ var id=button.getAttribute("data-match-highlights"),home=button.getAttribute("data-home")||"Home",away=button.getAttribute("data-away")||"Away",competition=button.getAttribute("data-competition")||"Football",query=home+" vs "+away+" "+competition+" official highlights",searchUrl="https://www.youtube.com/results?search_query="+encodeURIComponent(query);
+ var params={id:id,league:button.getAttribute("data-league")||"all",homeId:button.getAttribute("data-homeid")||"",awayId:button.getAttribute("data-awayid")||"",competitionId:button.getAttribute("data-competitionid")||""};
+ openModal("Finding match highlights…",'<div class="loading">Checking the match publisher for a video…</div>');
+ api("summary",params).then(function(data){
+  var video=data.video||data.videos&&data.videos[0]||data.highlights&&data.highlights[0]||null,videoId=findYouTubeId(video),title=home+" vs "+away+" — Highlights",videoUrl=video&&safeUrl(video.url||video.embedUrl)||"";
+  if(videoId){
+   var embed="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&rel=0";
+   openModal(title,'<div class="video-player"><iframe src="'+esc(embed)+'" title="'+esc(title)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-modal-meta">Match video supplied by the publisher · '+esc(competition)+'</div>'+(videoUrl?'<div class="modal-actions"><a class="secondary-btn" href="'+esc(videoUrl)+'" target="_blank" rel="noopener">Open publisher video ↗</a></div>':""));
+  }else{
+   openModal(title,'<div class="highlight-fallback"><p>No direct highlight video is linked in the match data right now.</p><p>Search for the match-specific publisher highlights below.</p><a class="primary-btn" href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Find '+esc(home)+' vs '+esc(away)+' highlights ↗</a></div>');
+  }
+ }).catch(function(){
+  openModal(home+" vs "+away+" — Highlights",'<div class="highlight-fallback"><p>The match video is not available in the live data feed.</p><a class="primary-btn" href="'+esc(searchUrl)+'" target="_blank" rel="noopener">Search match highlights ↗</a></div>');
+ });
+}
+function doSearch(q){if(!q)return;state.page="teams";state.league="all";api("search",{q:q}).then(function(d){state.teams=(d.teams||[]).map(function(x){x.slug=x.league||"eng.1";return x});render();if(!state.teams.length)toast("No clubs found for "+q)}).catch(function(){state.page="news";render();toast("Try searching from the latest news feed")})}
+document.addEventListener("click",function(e){
+var mh=e.target.closest("[data-match-highlights]");if(mh){e.preventDefault();e.stopPropagation();showMatchHighlights(mh);return}
+var page=e.target.closest("[data-page]");if(page){e.preventDefault();setPage(page.getAttribute("data-page"));return}
+var liveRefresh=e.target.closest("[data-refresh-live]");if(liveRefresh){e.preventDefault();loadLive();return}
+var moreWorld=e.target.closest("[data-load-world]");if(moreWorld){state.worldVisibleLimit=(state.worldVisibleLimit||50)+50;render();return}
+var ms=e.target.closest("[data-matchscope]");if(ms){state.matchScope=ms.getAttribute("data-matchscope");state.worldVisibleLimit=50;state.countryFilter="all";state.competitionFilter="all";render();return}
+var sf=e.target.closest("[data-scorefilter]");if(sf){state.scoreFilter=sf.getAttribute("data-scorefilter");state.worldVisibleLimit=50;render();if(state.scoreFilter==="live")loadLive();else loadScores();return}
+var nf=e.target.closest("[data-newsfilter]");if(nf){state.newsFilter=nf.getAttribute("data-newsfilter");render();return}
+var vf=e.target.closest("[data-videofilter]");if(vf){state.videoFilter=vf.getAttribute("data-videofilter");render();return}
+var md=e.target.closest("[data-match]");if(md){matchDetails(md.getAttribute("data-match"),md.getAttribute("data-league"),md.getAttribute("data-homeid"),md.getAttribute("data-awayid"),md.getAttribute("data-competitionid"));return}
+var vd=e.target.closest("[data-video]");if(vd){playVideo(vd.getAttribute("data-video"));return}
+var comp=e.target.closest("[data-competition]");if(comp){var slug=comp.getAttribute("data-competition");loadStandings(slug);var m=document.getElementById("standingsMount");if(m)m.scrollIntoView({behavior:"smooth",block:"start"});return}
+var team=e.target.closest("[data-team]");if(team){teamDetails(team.getAttribute("data-team"),team.getAttribute("data-teamname"),team.getAttribute("data-teamleague"));return}
+var tl=e.target.closest("[data-teamleague]");if(tl){state.league=tl.getAttribute("data-teamleague");loadTeams();render();return}
+var follow=e.target.closest("[data-follow]");if(follow){toggleFollow(follow.getAttribute("data-follow"),follow.getAttribute("data-followname"),follow.getAttribute("data-followleague"));return}
+var unf=e.target.closest("[data-unfollow]");if(unf){var id=unf.getAttribute("data-unfollow");state.favorites=state.favorites.filter(function(x){return x.id!==id});saveFavs();render();return}
+var dt=e.target.closest("[data-detailtab]");if(dt){var key=dt.getAttribute("data-detailtab");document.querySelectorAll("[data-detailtab]").forEach(function(b){b.classList.toggle("active",b===dt)});document.querySelectorAll("[data-detailpanel]").forEach(function(p){p.classList.toggle("active",p.getAttribute("data-detailpanel")===key)});return}
+if(e.target.id==="modalClose"||e.target===modal)closeModal();
+if(e.target.id==="favoriteButton")setPage("following");
+if(e.target.id==="refreshScores"){if(state.scoreFilter==="live")loadLive();else loadScores();}
+if(e.target.id==="refreshNews")loadNews();
+if(e.target.id==="refreshTeams")loadTeams();
+if(e.target.id==="todayBtn"){state.date=localDate();state.worldVisibleLimit=50;state.countryFilter="all";state.competitionFilter="all";state.scoreFilter="all";loadScores();render()}
+});
+document.addEventListener("change",function(e){if(e.target.id==="scoreDate"){state.date=e.target.value;state.worldVisibleLimit=50;loadScores();if(state.scoreFilter==="live")loadLive()}if(e.target.id==="scoreCountry"){state.worldVisibleLimit=50;state.countryFilter=e.target.value;state.competitionFilter="all";render()}if(e.target.id==="scoreCompetition"){state.worldVisibleLimit=50;state.competitionFilter=e.target.value;render()}});
+document.getElementById("modalClose").addEventListener("click",closeModal);
+document.getElementById("searchInput").addEventListener("keydown",function(e){if(e.key==="Enter")doSearch(this.value.trim())});
+document.querySelectorAll("[data-page]").forEach(function(b){if(b.closest(".topnav")||b.closest(".side-nav")||b.closest(".mobile-nav"))b.addEventListener("click",function(){document.getElementById("searchInput").blur()})});
+setPage("home");loadScores();loadNews();loadVideos();
+setInterval(function(){if(state.page==="home"||state.page==="scores")loadLive()},20000);setInterval(function(){if(state.page==="home")loadUpcoming()},300000);setInterval(function(){if(state.page==="home")loadRecentResults()},300000);
+setInterval(function(){if(state.page==="home"||state.page==="scores")loadScores()},60000);
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).catch(function(){})});
+
+/* ScoreWizard player search and profile route */
+state.searchPlayers=[];
+state.searchQuery="";
+state.playerProfile=null;
+state.playerLoading=false;
+state.playerError="";
+state.playerId="";
+
+function swText(v){
+ if(v==null||v==="") return "";
+ if(typeof v==="string"||typeof v==="number") return String(v);
+ if(typeof v==="object") return String(v.name||v.displayName||v.label||v.value||"");
+ return "";
+}
+function swRows(value,limit){
+ if(!value) return "";
+ var rows=[];
+ if(Array.isArray(value)){
+  rows=value.slice(0,limit||14).map(function(x){
+   if(x&&typeof x==="object") return {
+    label:x.name||x.label||x.statName||x.competitionName||x.seasonName||"Statistic",
+    value:x.value||x.displayValue||x.total||x.statValue||x.description||"—"
+   };
+   return {label:"Detail",value:x};
+  });
+ }else if(typeof value==="object"){
+  rows=Object.keys(value).slice(0,limit||14).map(function(k){
+   return {label:k.replace(/([A-Z])/g," $1").replace(/^./,function(c){return c.toUpperCase();}),value:swText(value[k])||"—"};
+  });
+ }else rows=[{label:"Profile",value:String(value)}];
+ return rows.map(function(x){return '<div class="detail-row"><span>'+esc(x.label)+'</span><b>'+esc(x.value)+'</b></div>'}).join("");
+}
+function swRenderPlayer(){
+ if(state.playerLoading) return pageTitle("PLAYER PROFILE","Loading player…","Retrieving the profile supplied by the football data source.")+'<div class="loading">Loading player profile…</div>';
+ if(state.playerError||!state.playerProfile||!state.playerProfile.athlete){
+  return pageTitle("PLAYER PROFILE","Profile unavailable","The requested player profile could not be loaded.")+
+   empty("Player profile unavailable",esc(state.playerError||"The source did not return a profile."))+
+   '<button class="btn" data-page="teams">Back to teams</button>';
+ }
+ var p=state.playerProfile.athlete;
+ var pos=swText(p.position)||"Not supplied";
+ var nat=p.nationalityName||"Not supplied";
+ var age=Number(p.age)>0?String(p.age):"Not supplied";
+ var shirt=p.jerseyNum!=null&&p.jerseyNum!==""?String(p.jerseyNum):"Not supplied";
+ var club=p.clubName||"Not supplied";
+ var bio=p.shortBio||"";
+ return pageTitle("PLAYER PROFILE","Player centre","Profile information and available statistics from the connected source.",'<button class="link-btn" data-page="teams">← Back to search</button>')+
+  '<section class="sw-player-hero"><div class="sw-player-avatar">'+esc((p.name||"P").slice(0,1).toUpperCase())+'</div><div><div class="eyebrow">FOOTBALLER</div><h2>'+esc(p.name||p.shortName||"Player")+'</h2><p>'+esc(club)+'</p></div></section>'+
+  '<div class="sw-player-meta"><div><small>Position</small><b>'+esc(pos)+'</b></div><div><small>Nationality</small><b>'+esc(nat)+'</b></div><div><small>Age</small><b>'+esc(age)+'</b></div><div><small>Shirt number</small><b>'+esc(shirt)+'</b></div></div>'+
+  (bio?'<section class="section"><div class="section-head"><div><h2>About</h2></div></div><p class="sw-player-bio">'+esc(bio)+'</p></section>':'')+
+  (p.highlightStats?'<section class="section"><div class="section-head"><div><h2>Player highlights</h2><p>Highlights returned by the source.</p></div></div>'+swRows(p.highlightStats,12)+'</section>':'')+
+  (p.careerStats?'<section class="section"><div class="section-head"><div><h2>Career statistics</h2><p>Only supplied values are shown.</p></div></div>'+swRows(p.careerStats,18)+'</section>':'')+
+  (p.lastMatches?'<section class="section"><div class="section-head"><div><h2>Recent appearances</h2></div></div>'+swRows(p.lastMatches,10)+'</section>':'')+
+  '<p class="sw-player-source">Missing player fields are not estimated. Source: '+esc(state.playerProfile.source||"football data feed")+'.</p>';
+}
+var swBaseRender=render;
+render=function(){
+ document.body.classList.toggle("home-page",state.page==="home");
+ if(state.page==="player"){
+  navSync();
+  view.innerHTML=swRenderPlayer();
+  document.title="ScoreWizard — "+((state.playerProfile&&state.playerProfile.athlete&&state.playerProfile.athlete.name)||"Player profile");
+  return;
+ }
+ swBaseRender();
+ document.body.classList.toggle("home-page",state.page==="home");
+};
+var swBaseTeams=renderTeams;
+renderTeams=function(){
+ var base=swBaseTeams();
+ if(!state.searchQuery) return base;
+ var players=state.searchPlayers||[];
+ var panel='<section class="section sw-search-players"><div class="section-head"><div><div class="eyebrow">PLAYER SEARCH</div><h2>Players matching “'+esc(state.searchQuery)+'”</h2><p>Open a profile to see the details returned by the data source.</p></div></div>';
+ if(!players.length) panel+='<div class="empty-state"><b>No matching player profiles</b><p>The provider did not return a player for this query.</p></div>';
+ else panel+='<div class="sw-player-results">'+players.map(function(x){
+  var meta=[x.position,x.club,x.nationality].filter(Boolean).join(" · ");
+  return '<button class="sw-player-result" type="button" data-player="'+esc(x.id)+'" data-playername="'+esc(x.name)+'"><span class="sw-result-avatar">'+esc((x.name||"P").slice(0,1).toUpperCase())+'</span><span class="sw-result-copy"><b>'+esc(x.name)+'</b><small>'+esc(meta||"Player profile")+'</small></span><span class="sw-result-open">Open ↗</span></button>';
+ }).join("")+'</div>';
+ return panel+'</section>'+base;
+};
+doSearch=function(q){
+ q=String(q||"").trim().slice(0,64);
+ if(!q) return;
+ state.page="teams";state.league="all";state.searchQuery=q;state.searchPlayers=[];state.teams=[];
+ render();
+ api("search",{q:q}).then(function(d){
+  state.teams=d.teams||[];
+  state.searchPlayers=d.players||[];
+  render();
+  if(!state.teams.length&&!state.searchPlayers.length) toast("No teams or players found for "+q);
+ }).catch(function(){
+  state.teams=[];state.searchPlayers=[];render();toast("Search is temporarily unavailable");
+ });
+};
+function swOpenPlayer(id,name,push){
+ id=String(id||"").trim();if(!id)return;
+ state.playerId=id;state.playerProfile=null;state.playerLoading=true;state.playerError="";state.page="player";
+ if(push!==false) history.pushState({scorewizardPlayer:id},"","/player/"+encodeURIComponent(id));
+ render();
+ api("athlete",{id:id}).then(function(data){
+  state.playerProfile=data;state.playerLoading=false;state.playerError="";render();
+ }).catch(function(error){
+  state.playerLoading=false;state.playerError=error.message||"Profile unavailable";render();
+ });
+}
+document.addEventListener("click",function(e){
+ var player=e.target.closest("[data-player]");
+ if(player){e.preventDefault();swOpenPlayer(player.getAttribute("data-player"),player.getAttribute("data-playername"),true);}
+});
+window.addEventListener("popstate",function(){
+ var match=location.pathname.match(/^\/player\/([^/]+)\/?$/);
+ if(match) swOpenPlayer(decodeURIComponent(match[1]),"",false);
+ else if(state.page==="player"){state.page=state.searchQuery?"teams":"home";render();}
+});
+var swRoute=location.pathname.match(/^\/player\/([^/]+)\/?$/);
+if(swRoute) swOpenPlayer(decodeURIComponent(swRoute[1]),"",false);
+render();
+
+})();
+</script>
+</body>
+</html><script async data-explicit-opt-in="true" data-deployment-id="dpl_4e7dSsi3dwpA1rjjoynzKeZDdjFG" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_66LZZjRtXYVnMXMtjn898Gg8vB3r" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_FjdWdMsQFmW2JNR9izBErukKFyPG" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_6STA6Vx9k5MhFnUwN81wMhzwZPUr" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_AcH98y5moAmxfAuXEdLonWh1f1Wt" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_ECk65ucC3EaWwiA2BoM94xPHce8u" src="https://vercel.live/_next-live/feedback/feedback.js"></script><script async data-explicit-opt-in="true" data-deployment-id="dpl_8jUCmCBDA444TTBBzDrq6TxEm8NJ" src="https://vercel.live/_next-live/feedback/feedback.js"></script>

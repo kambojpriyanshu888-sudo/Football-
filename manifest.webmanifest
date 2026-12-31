@@ -1,0 +1,19 @@
+{
+  "name": "ScoreWizard — Football lives here",
+  "short_name": "ScoreWizard",
+  "description": "Football scores, fixtures, competion tables, player profiles and news.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080a0d",
+  "theme_color": "#080a0d",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/witch-hat-brown.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
