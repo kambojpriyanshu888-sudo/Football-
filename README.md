@@ -49,13 +49,13 @@ Football-/
 
 ### Frontend source note
 
-The current production interface is delivered as one self-contained `index.html` bundle with its styles and browser-side logic. That exact deployed frontend and its static assets have been imported into this repository. It has not yet been refactored into separate component files; keep changes focused and preserve the existing page behaviour when editing it.
+The current production interface is delivered as one self-contained `index.html` bundle with its styles and browser-side logic. That deployed frontend and its static assets have been imported into this repository. It has not yet been refactored into separate component files; keep changes focused and preserve the existing page behaviour when editing it.
 
 ## Getting started
 
 ### Requirements
 
-- Node.js 20 or newer (LTS recommended)
+- Node.js 22 or newer
 - npm
 - Git
 - Internet access for external football and media data
@@ -92,7 +92,7 @@ The frontend calls two same-origin endpoints:
 - `/api/football` — scoreboards, fixtures, results and compatibility routes for teams, clubs, standings and player lookups.
 - `/api/media` — news and video feed.
 
-The live scoreboard prefers ScoreWizard's broader existing feed and uses ESPN soccer scoreboards as a fallback. The media endpoint and non-scoreboard feature routes currently use the existing ScoreWizard legacy service as a compatibility bridge. This keeps the deployed features connected, but it means the repository is not yet fully independent of that service. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/API.md](docs/API.md).
+The live scoreboard prefers ScoreWizard's broader existing feed and uses ESPN soccer scoreboards as a fallback. The media endpoint and non-scoreboard feature routes currently use the existing ScoreWizard legacy service as a compatibility bridge. This keeps deployed features connected, but means the repository is not yet fully independent of that service. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/API.md](docs/API.md).
 
 External providers can change coverage, rate limits, response formats and terms. Do not fabricate scores or treat an empty live list as an API error.
 
