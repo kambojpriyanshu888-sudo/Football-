@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- Node.js 20 or newer (LTS recommended)
+- Node.js 22 or newer
 - npm
 - Git
 - Internet access to reach the external football and media services
@@ -14,7 +14,15 @@ git clone https://github.com/kambojpriyanshu888-sudo/Football-.git
 cd Football-
 ```
 
-## 2. Configure
+## 2. Install dependencies
+
+```bash
+npm install
+```
+
+The Vercel CLI is installed as a development dependency.
+
+## 3. Configure
 
 Copy the example environment file if you need to use a different media or football API:
 
@@ -22,14 +30,11 @@ Copy the example environment file if you need to use a different media or footba
 cp .env.example .env.local
 ```
 
-The default upstream URLs are already set in the API files. Do not put private credentials in source control.
+Default upstream URLs are set in the API files. Do not put private credentials in source control.
 
-## 3. Run the site
-
-Install the Vercel CLI and start the development server:
+## 4. Run locally
 
 ```bash
-npm install
 npm run dev
 ```
 
@@ -37,7 +42,7 @@ Open the local URL printed by Vercel (usually `http://localhost:3000`).
 
 A simple static server can preview `index.html`, but it does not run the API routes. Use `vercel dev` to test the full application.
 
-## 4. Verify
+## 5. Verify
 
 Check these paths in your browser:
 
