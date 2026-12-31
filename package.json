@@ -3,11 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "ScoreWizard - football scores, fixtures, news, teams and highlights",
-  "scripts": {
-    "dev": "vercel dev",
-    "start": "vercel dev"
-  },
-  "devDependencies": {
-    "vercel": "^41.0.0"
-  }
+  "engines": {"node": ">=22"},
+  "scripts": {"dev": "vercel dev", "start": "vercel dev"},
+  "devDependencies": {"vercel": "^69.12.0"}
 }
