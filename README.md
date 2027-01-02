@@ -47,6 +47,10 @@ Football-/
 
 The current production interface is delivered as one self-contained `index.html` bundle with its styles and browser-side logic. That deployed frontend and its static assets have been imported into this repository. It has not yet been refactored into separate component files; keep changes focused and preserve the existing page behaviour when editing it.
 
+## Authentication
+
+ScoreWizard supports passwordless email + six-digit OTP sign-in. The server sends codes through Resend, stores only OTP hashes and opaque session hashes in a private Supabase Postgres schema, and uses HttpOnly session cookies. Setup is required before the live sign-in flow can send email. Follow [docs/AUTH_SETUP.md](docs/AUTH_SETUP.md) and run [the SQL migration](supabase/migrations/20270102_email_otp_auth.sql). No social sign-in or password login is provided.
+
 ## Getting started
 
 ### Requirements
