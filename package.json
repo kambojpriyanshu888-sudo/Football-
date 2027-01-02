@@ -4,6 +4,12 @@
   "private": true,
   "description": "ScoreWizard - football scores, fixtures, news, teams and highlights",
   "engines": {"node": ">=22"},
-  "scripts": {"dev": "vercel dev", "start": "vercel dev"},
-  "devDependencies": {"vercel": "^69.12.0"}
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vercel": "^69.12.0"
+  }
 }
