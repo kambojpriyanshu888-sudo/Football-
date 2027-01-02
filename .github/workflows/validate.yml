@@ -25,12 +25,20 @@ jobs:
         run: |
           node --check api/football.js
           node --check api/media.js
+          node --check api/auth/request-otp.js
+          node --check api/auth/verify-otp.js
+          node --check api/auth/session.js
+          node --check api/auth/logout.js
+          node --check lib/auth.js
 
       - name: Validate JSON configuration
         run: |
           node -e "JSON.parse(require('fs').readFileSync('package.json', 'utf8'))"
           node -e "JSON.parse(require('fs').readFileSync('vercel.json', 'utf8'))"
           node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest', 'utf8'))"
+
+      - name: Run automated tests
+        run: npm test
 
       - name: Check expected frontend files
         run: |
