@@ -114,7 +114,7 @@
       button.innerHTML = busy ? '<span class="sw-auth-spinner"></span> Please wait…' : label;
     }
     var resend = document.getElementById("swAuthResend");
-    if (resend && busy) resend.disabled = true;
+    if (resend) resend.disabled = busy || state.seconds > 0;
   }
 
   function renderEmailStep() {
