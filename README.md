@@ -128,4 +128,4 @@ ScoreWizard was developed with AI-assisted development, including ChatGPT, and d
 
 ## License
 
-No open-source license has been added. Until a license is chosen and committed, do not assume that the source code is available for reuse, redistribution or commercial use.
+This project is licensed under the [MIT License](LICENSE). You may use, copy, modify, merge, publish, distribute, sublicense and sell copies of the software, subject to the conditions in the license.
