@@ -231,11 +231,12 @@
     try {
       var result = await api("/api/auth/request-otp", {email: state.email});
       state.step = "otp";
+      state.busy = false;
       renderOtpStep();
       setMessage(result.message || "Your code has been sent.", true);
       toast("Verification email sent");
     } catch (error) {
-      setBusy(false, "Continue with email →");
+      setBusy(false, state.step === "otp" ? "Verify email" : "Continue with email →");
       setMessage(error.message);
       if (error.retryAfterSeconds && state.step === "otp") startCountdown(error.retryAfterSeconds);
     }
@@ -256,6 +257,7 @@
     try {
       var result = await api("/api/auth/verify-otp", {email: state.email, otp: otp});
       state.user = result.user;
+      state.busy = false;
       clearInterval(state.timer);
       updateTrigger();
       renderAccount();
